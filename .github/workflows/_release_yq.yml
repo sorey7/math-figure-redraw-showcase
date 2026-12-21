@@ -1,0 +1,19 @@
+name: release-yq-showcase
+on: push
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build release zip
+        run: |
+          zip -rq math-figure-showcase-2026-12-21.zip README.md RELEASE_NOTES.md paper-figure-svg xc-c2-lx3 yq-b8-mid2026 -x '*.DS_Store'
+          ls -lh math-figure-showcase-2026-12-21.zip
+      - name: Update release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release edit v2026.12.21 --title "配图成品包 · 2026-12-21（相城中学 10 题 ＋ 园区八中 2 题）" --notes-file RELEASE_NOTES.md
+          gh release upload v2026.12.21 math-figure-showcase-2026-12-21.zip --clobber
