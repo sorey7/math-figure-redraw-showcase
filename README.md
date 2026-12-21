@@ -2,7 +2,12 @@
 
 本仓是「中学数学配图规范」配图训练作品的公开展示区：每道带图题按规范重画成**自带毫米物理尺寸的 SVG**（可无损缩放、可直接排版印刷），并附 300dpi PNG 与「题干＋原卷配图＋重绘」审核卡。
 
-> 完整的训练工程（脚本、量测、验收记录等）在私有训练仓，这里只放成品。
+同时公开**配图技能包 [`paper-figure-svg/`](paper-figure-svg/)**（v1.34：`SKILL.md`、规范副本、`scripts/` 出图与六关脚本、`assets/` 样式锚文件），可整体复制到 `.doubao/agent_mode/workspace/.user_skills/` 使用。完整的训练工程（逐题量测脚本、验收账本、审核流程等）在私有训练仓，不在此公开。
+
+## 目录
+
+- `paper-figure-svg/`：配图技能 v1.34（SKILL.md 33KB ＋ VERSION.md ＋ references 规范副本 ＋ scripts ＋ assets）
+- `xc-c2-lx3/`：相城中学 2025 级初二数学阶段综合练习3 成品（`figs/` SVG＋PNG、`cards/` 审核卡、`pages/` 网页版、`配图清单.md`）
 
 ## 已收录（均已通过验收）
 
@@ -14,6 +19,7 @@
 
 - **一键下载全部**：右上 Releases 里下载 `math-figure-showcase-2026-12-21.zip`（含 SVG、PNG、审核卡、网页版）。
 - **单题查看**：点进 `xc-c2-lx3/figs/` 选 `qNN.svg` 或 `qNN.png`；`xc-c2-lx3/cards/` 是审核卡大图；`xc-c2-lx3/pages/` 是网页版卡片。
+- **用配图技能**：把 `paper-figure-svg/` 整个目录复制到 `...\.doubao\agent_mode\workspace\.user_skills\`，先跑 `python scripts\出图.py --check` 做字体自检（需要 FS Math Type 正/斜、PM Extra、SimSun 四件字体）。
 - SVG 用浏览器直接打开即可；排版时按原尺寸插入（1 单位＝1 mm）。
 
 ## 成品一览（xc-c2-lx3）
