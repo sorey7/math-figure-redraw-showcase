@@ -1,0 +1,37 @@
+name: _rel16
+on: push
+permissions:
+  contents: write
+jobs:
+  rel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: try release upload + edit
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          exec > >(tee /tmp/log) 2>&1
+          set -x
+          gh --version
+          curl -L --retry 3 -o /tmp/pkg.zip "https://aka.doubaocdn.com/s/qlgGpus7RV"
+          ls -l /tmp/pkg.zip
+          python3 -c "import zipfile;z=zipfile.ZipFile('/tmp/pkg.zip');print(len(z.namelist()));print([n for n in z.namelist() if 'q16' in n])"
+          gh release view v2026.12.21 --repo sorey7/math-figure-redraw-showcase --json name,assets
+          gh release upload v2026.12.21 /tmp/pkg.zip --clobber --repo sorey7/math-figure-redraw-showcase
+          gh release edit v2026.12.21 --title "配图成品包 · 2026-12-21（相城中学初二阶段综合练习3：第 8、11、13、14、16 题）" --notes-file RELEASE_NOTES.md --repo sorey7/math-figure-redraw-showcase
+          gh release view v2026.12.21 --repo sorey7/math-figure-redraw-showcase --json name,assets
+      - name: save log to repo
+        if: always()
+        run: |
+          cp /tmp/log _release_status.txt 2>/dev/null || echo "no log" > _release_status.txt
+          wc -c _release_status.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull --rebase
+          git add _release_status.txt
+          git commit -m "chore: release status log" || echo "no changes"
+          git push
