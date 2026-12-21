@@ -1,0 +1,35 @@
+name: _rel16b
+on: push
+permissions:
+  contents: write
+jobs:
+  rel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: release asset refresh with proper filename
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          exec > >(tee /tmp/log) 2>&1
+          set -x
+          curl -sL --retry 3 -o /tmp/math-figure-showcase-2026-12-21.zip "https://aka.doubaocdn.com/s/qlgGpus7RV"
+          ls -l /tmp/math-figure-showcase-2026-12-21.zip
+          sha256sum /tmp/math-figure-showcase-2026-12-21.zip
+          gh release delete-asset v2026.12.21 pkg.zip -y --repo sorey7/math-figure-redraw-showcase || true
+          gh release upload v2026.12.21 /tmp/math-figure-showcase-2026-12-21.zip --clobber --repo sorey7/math-figure-redraw-showcase
+          gh release edit v2026.12.21 --title "配图成品包 · 2026-12-21（相城中学初二阶段综合练习3：第 8、11、13、14、16 题）" --notes-file RELEASE_NOTES.md --repo sorey7/math-figure-redraw-showcase
+          gh release view v2026.12.21 --repo sorey7/math-figure-redraw-showcase --json name,assets,body
+      - name: save log to repo
+        if: always()
+        run: |
+          cp /tmp/log _release_status.txt 2>/dev/null || echo "no log" > _release_status.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git pull --rebase
+          git add _release_status.txt
+          git commit -m "chore: release status log (2)" || echo "no changes"
+          git push
