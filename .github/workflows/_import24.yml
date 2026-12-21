@@ -1,0 +1,41 @@
+name: import q24 showcase
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  import-q24:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download zips
+        run: |
+          curl -fsSL --max-time 180 --retry 3 -o /tmp/q24c.zip "https://aka.doubaocdn.com/s/GH9UKmuDr3"
+          curl -fsSL --max-time 180 --retry 3 -o /tmp/q24t.zip "https://aka.doubaocdn.com/s/YIj67ZW9N1"
+          ls -l /tmp/q24c.zip /tmp/q24t.zip
+      - name: Unzip
+        run: |
+          unzip -o /tmp/q24c.zip -d .
+          unzip -o /tmp/q24t.zip -d .
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q .github/workflows/_import24.yml
+          git add -A
+          git commit -m "xc-c2-lx3: 新增第 24 题（EK）成品/卡片/网页（9/10），README 与配图清单更新"
+          git push origin HEAD:main
+      - name: Rebuild full zip and refresh Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          rm -f /tmp/math-figure-showcase-2026-12-21.zip
+          zip -r -q /tmp/math-figure-showcase-2026-12-21.zip . -x '.git/*' -x '.github/*'
+          ls -l /tmp/math-figure-showcase-2026-12-21.zip
+          gh release upload v2026.12.21 /tmp/math-figure-showcase-2026-12-21.zip --clobber
+          gh release edit v2026.12.21 --title "配图成品包 · 2026-12-21（相城中学初二阶段综合练习3：第 8、11、13、14、16、20、21、22、24 题）" --notes-file RELEASE_NOTES.md
