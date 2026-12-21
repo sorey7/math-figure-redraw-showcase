@@ -1,0 +1,33 @@
+name: import-xc-q21-showcase2
+on:
+  push:
+    paths:
+      - '.github/workflows/_import_xc_q21_showcase2.yml'
+permissions:
+  contents: write
+jobs:
+  imp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch
+        run: |
+          curl -sS -L --fail --max-time 150 --retry 3 --retry-delay 2 -o /tmp/show.zip "https://aka.doubaocdn.com/s/zCITVzgcTx"
+          unzip -q -o /tmp/show.zip -d .
+          rm -f .github/workflows/_import_xc_q21_showcase.yml .github/workflows/_import_xc_q21_showcase2.yml
+      - name: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "xc-c2-lx3: 同步第 21 题（EI）成品（q21.svg/png、审核卡、网页、清单），7/10" || echo "no changes"
+          git push
+      - name: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          zip -q -r /tmp/math-figure-showcase-2026-12-21.zip . -x ".git/*" ".github/*"
+          unzip -l /tmp/math-figure-showcase-2026-12-21.zip | tail -2
+          gh release upload v2026.12.21 /tmp/math-figure-showcase-2026-12-21.zip --clobber
+          gh release edit v2026.12.21 --title "配图成品包 · 2026-12-21（相城中学初二阶段综合练习3：第 8、11、13、14、16、20、21 题）" --notes-file RELEASE_NOTES.md
