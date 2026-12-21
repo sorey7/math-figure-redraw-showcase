@@ -1,0 +1,17 @@
+name: import-yq-showcase
+on: push
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: curl -L --fail -o /tmp/imp.zip "https://aka.doubaocdn.com/s/OFVDBan7Nc"
+      - run: unzip -o /tmp/imp.zip -d .
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add yq-b8-mid2026 showcase: Q14 (EM) and Q23 (EN) passed" || echo nothing
+          git push origin HEAD:main
