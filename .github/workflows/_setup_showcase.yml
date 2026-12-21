@@ -1,0 +1,32 @@
+name: _setup_showcase
+on:
+  push:
+    paths:
+      - '.github/workflows/_setup_showcase.yml'
+permissions:
+  contents: write
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: import showcase package
+        run: |
+          curl -L --fail -o /tmp/math-figure-showcase-2026-12-21.zip "https://aka.doubaocdn.com/s/unK1Ux1XIX"
+          unzip -q -o /tmp/math-figure-showcase-2026-12-21.zip -d .
+          ls -la
+          rm -f .github/workflows/_setup_showcase.yml
+      - name: commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "showcase: 相城中学初二阶段综合练习3 成品（第 8、11、13、14 题）" || echo "no changes"
+          git push
+      - name: create release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create v2026.12.21 /tmp/math-figure-showcase-2026-12-21.zip \
+            --title "配图成品包 · 2026-12-21（相城中学初二阶段综合练习3：第 8、11、13、14 题）" \
+            --notes-file RELEASE_NOTES.md
