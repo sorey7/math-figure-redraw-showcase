@@ -1,0 +1,28 @@
+name: _cleanup
+on: push
+permissions:
+  contents: write
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: cleanup and verify release
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -x
+          sleep 75
+          git pull --rebase origin main || true
+          gh release delete-asset v2026.12.21 pkg.zip --yes --repo sorey7/math-figure-redraw-showcase || true
+          gh release view v2026.12.21 --repo sorey7/math-figure-redraw-showcase --json name,assets,url > _release_check.txt
+          cat _release_check.txt
+          git rm -f .github/workflows/_import16.yml .github/workflows/_rel16.yml .github/workflows/_rel16b.yml .github/workflows/_cleanup.yml _release_status.txt || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "chore: verify release v2026.12.21 and remove one-shot workflows" || echo "no changes"
+          git push
