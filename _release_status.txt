@@ -1,20 +1,0 @@
-+ gh --version
-gh version 2.107.0 (2026-12-10)
-https://github.com/cli/cli/releases/tag/v2.107.0
-+ curl -L --retry 3 -o /tmp/pkg.zip https://aka.doubaocdn.com/s/qlgGpus7RV
-  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
-                                 Dload  Upload  Total   Spent   Left   Speed
-  0      0   0      0   0      0      0      0                              0100      2 100      2   0      0      2      0   00:01           00:01      0100      2 100      2   0      0      2      0   00:01           00:01      0
-  0      0   0      0   0      0      0      0                              0  0      0   0      0   0      0      0      0           00:01              0  0      0   0      0   0      0      0      0           00:03              0  6  3.45M   6 222.1k   0      0  56555      0   01:04   00:04   01:00  74258100  3.45M 100  3.45M   0      0 712.8k      0   00:04   00:04          74258100  3.45M 100  3.45M   0      0 712.8k      0   00:04   00:04          74258100  3.45M 100  3.45M   0      0 712.8k      0   00:04   00:04          74258
-+ ls -l /tmp/pkg.zip
--rw-r--r-- 1 runner runner 3628071 Dec 21 06:45 /tmp/pkg.zip
-+ python3 -c 'import zipfile;z=zipfile.ZipFile('\''/tmp/pkg.zip'\'');print(len(z.namelist()));print([n for n in z.namelist() if '\''q16'\'' in n])'
-24
-['xc-c2-lx3/figs/q16.png', 'xc-c2-lx3/figs/q16.svg', 'xc-c2-lx3/pages/q16_page.html']
-+ gh release view v2026.12.21 --repo sorey7/math-figure-redraw-showcase --json name,assets
-{"assets":[{"apiUrl":"https://api.github.com/repos/sorey7/math-figure-redraw-showcase/releases/assets/914275893","contentType":"application/zip","createdAt":"2026-12-21T05:58:31Z","digest":"sha256:a11b65520e58b95b2b72633b3d7464b69bc4fb2d22a5b98499937f95a03a3f47","downloadCount":2,"id":"RA_kwDOWbeakM42fr41","label":"","name":"math-figure-showcase-2026-12-21.zip","size":2609459,"state":"uploaded","updatedAt":"2026-12-21T05:58:32Z","url":"https://github.com/sorey7/math-figure-redraw-showcase/releases/download/v2026.12.21/math-figure-showcase-2026-12-21.zip"}],"name":"配图成品包 · 2026-12-21（相城中学初二阶段综合练习3：第 8、11、13、14 题）"}
-+ gh release upload v2026.12.21 /tmp/pkg.zip --clobber --repo sorey7/math-figure-redraw-showcase
-+ gh release edit v2026.12.21 --title '配图成品包 · 2026-12-21（相城中学初二阶段综合练习3：第 8、11、13、14、16 题）' --notes-file RELEASE_NOTES.md --repo sorey7/math-figure-redraw-showcase
-https://github.com/sorey7/math-figure-redraw-showcase/releases/tag/v2026.12.21
-+ gh release view v2026.12.21 --repo sorey7/math-figure-redraw-showcase --json name,assets
-{"assets":[{"apiUrl":"https://api.github.com/repos/sorey7/math-figure-redraw-showcase/releases/assets/914275893","contentType":"application/zip","createdAt":"2026-12-21T05:58:31Z","digest":"sha256:a11b65520e58b95b2b72633b3d7464b69bc4fb2d22a5b98499937f95a03a3f47","downloadCount":2,"id":"RA_kwDOWbeakM42fr41","label":"","name":"math-figure-showcase-2026-12-21.zip","size":2609459,"state":"uploaded","updatedAt":"2026-12-21T05:58:32Z","url":"https://github.com/sorey7/math-figure-redraw-showcase/releases/download/v2026.12.21/math-figure-showcase-2026-12-21.zip"},{"apiUrl":"https://api.github.com/repos/sorey7/math-figure-redraw-showcase/releases/assets/914433538","contentType":"application/zip","createdAt":"2026-12-21T06:45:03Z","digest":"sha256:1ab4e0ba9d13622e392d27c1773dcf0e30bfebfdc4534946ebde2af2d60fa953","downloadCount":0,"id":"RA_kwDOWbeakM42gSYC","label":"","name":"pkg.zip","size":3628071,"state":"uploaded","updatedAt":"2026-12-21T06:45:03Z","url":"https://github.com/sorey7/math-figure-redraw-showcase/releases/download/v2026.12.21/pkg.zip"}],"name":"配图成品包 · 2026-12-21（相城中学初二阶段综合练习3：第 8、11、13、14、16 题）"}
